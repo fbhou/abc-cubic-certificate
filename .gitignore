@@ -1,0 +1,9 @@
+*.exe
+*.o
+__pycache__/
+*.aux
+*.log
+*.out
+small
+selftest
+sieve

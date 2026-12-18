@@ -1,0 +1,48 @@
+abc3 research manuscript v1.0 | 2026-12-18
+Windows | Python 3.9.13 | g++ 13.2.0 (MinGW-w64) | GMP | TeX Live 2021
+The outputs below were captured from completed runs. Temporary executable paths have been omitted.
+
+[1] python certificate.py | exit 0
+Comparison A gain slack per two additional orders: 1.65617175649e-09
+Phi_D=-0.1900941026 Phi_12=0.1677487689 base=0.2455790774
+phi <= 0.5001733364, Frobenius >= 0.3051511426
+Profile 1 intercepts 0.96692354 1.05645836 1.34235124 1.45615921
+phi <= 0.4974422185, Frobenius >= 0.3231638815
+Profile 2 intercepts 0.9337998 1.02343521 1.30775785 1.41578619
+2 a 0.1335086574 min at 1
+2 bc 0.0062578129 min at 3
+3 a 0.0460060595 min at 1
+3 bc 0.0063875624 min at 2
+5 a 0.0000009071 min at 1
+5 bc 0.0020559593 min at 1
+slope slack 1.471433384711901e-08
+phi <= 0.5454839316, Frobenius >= 0.3845576433
+slope exponent 2.9438465146432025 eps 0.0007098839504081312 base 0.46654270420539357
+constant 0.679717821241603 limit 0.9120648705001826
+constant 1.022034671947623 limit 1.0890648705001826
+Cubic analytical certificate and finite table passed.
+
+[2] small.cpp | -std=c++17 -O3 -Wall -Wextra -Wconversion | exit 0
+bits=8 cap=100 power=1 pairs=126 tests=151 hits=9
+bits=49 cap=10553 power=3 pairs=1336580 tests=1752683 hits=0
+bits=64 cap=2642245 power=3 pairs=501840487 tests=292490419 hits=0
+
+[3] selftest.cpp | -std=c++17 -O3 -Wall -Wextra -Wconversion -ftrapv -lgmpxx -lgmp | exit 0
+Checked 156000 primitive-sum/divisor choices; CF 991, lattice 155009, requiring enlarged rectangle 13479. Zero misses.
+
+[4] sieve.cpp | -std=c++17 -O3 -Wall -Wextra -Wconversion -ftrapv -lgmpxx -lgmp | exit 0
+bits [64,100) cutoff 9
+extra checks 0 resolved 0 prime bound 1000000
+supports 126705 states 46390958 cf 2936946 lattice 27746 points 14081905 size_ok 3722688 after_budget 341920 trial 60661 unresolved 0
+bits [100,135) cutoff 12
+extra checks 2719256 resolved 33 prime bound 3097152
+supports 94776 states 70713916 cf 3964786 lattice 65854 points 11100435 size_ok 2091056 after_budget 214028 trial 55910 unresolved 0
+bits [135,200) cutoff 16
+extra checks 122364092 resolved 311 prime bound 329204288
+supports 14014 states 58123430 cf 4988559 lattice 5252 points 6304254 size_ok 287516 after_budget 24820 trial 5249 unresolved 0
+bits [200,290) cutoff 19
+extra checks 0 resolved 0 prime bound 1000000
+supports 6615 states 1609600 cf 206249 lattice 0 points 1177501 size_ok 56152 after_budget 0 trial 0 unresolved 0
+bits [290,1200) cutoff 24
+extra checks 0 resolved 0 prime bound 1000000
+supports 7578 states 6750146 cf 1815489 lattice 0 points 33898429 size_ok 532161 after_budget 0 trial 0 unresolved 0
