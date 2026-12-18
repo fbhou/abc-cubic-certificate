@@ -2,7 +2,7 @@
 
 Programs, integer table and run log accompanying the paper
 
-> Quanxi Ju, *A constant-free cubic abc inequality from absolute spectral height inequalities* (2026).
+> Quanxi Ju, *The Inequality c < rad(abc)^3 for All abc-Triples* (2026).
 
 The paper uses the absolute spectral height inequalities of OpenAI's preprint
 *Absolute spectral height inequalities on the projective line* (December 14, 2026) and the local
