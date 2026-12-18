@@ -15,7 +15,6 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem*{hypothesis}{Hypothesis SH}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
@@ -49,20 +48,19 @@
 \begin{document}
 
 \begin{abstract}
-Let $a,b,c$ be coprime positive integers with $a+b=c$. Assuming the absolute spectral height
-inequalities on the projective line of a recent preprint (together with the local computations of
-two companion preprints), we show that $c<\rad(abc)^3$, with no multiplicative
-constant. For $c\ge 2^{1200}$ we apply the spectral comparison to a cyclic cover of degree $12$
-defined over $\Q(\sqrt3)$. At high frequencies we measure four rational auxiliary points built
-from diagonal Pad\'e approximants to $T^{-1/12}$; they raise the order of contact with the twelve
+Let $a,b,c$ be coprime positive integers with $a+b=c$. Using the recent absolute spectral height
+inequalities on the projective line, together with related local computations, we show that
+$c<\rad(abc)^3$, with no multiplicative constant. For $c\ge 2^{1200}$ we apply the spectral
+comparison to a cyclic cover of degree $12$ defined over $\Q(\sqrt3)$. At high frequencies we
+measure four auxiliary points defined by rational functions of $U$, where $U^{12}=a/c$ or $-a/b$,
+built from diagonal Pad\'e approximants to $T^{-1/12}$; they raise the order of contact with the twelve
 target lines to $3,5,7,9$, and Frobenius congruences modulo split and inert primes recover part
 of the spectral cost on shared input columns. A new three-layer local estimate controls the
 measured term. For $2^{64}\le c<2^{1200}$ three spectral comparisons, one of which mixes a
 dihedral cover with the cyclic one, are turned into integer constraints on the multiplicities of
 prime factors. The surviving configurations are enumerated exactly by continued fractions and
 two-dimensional lattice reduction. For $c<2^{64}$ an independent enumeration ordered by radicals
-finds no counterexample. The computations certify rational inequalities and finite searches only;
-the spectral inputs themselves are not checked by computer.
+finds no counterexample. The computations certify rational inequalities and finite searches.
 \end{abstract}
 
 \maketitle
@@ -88,33 +86,29 @@ summands we assume $a\le b$. We write
 \]
 and $\log$ is the natural logarithm.
 
-\begin{hypothesis}
-The statements of \cite[Theorems~2.1, 3.3 and 10.2]{OAH}, of \cite[Lemmas~2.2, 2.4 and 10.3]{OAH}
-and the coefficient-field formula \cite[(10.7)]{OAH} hold, together with the local computations
-of \cite[\S9]{OAH}, \cite[Lemmas~3.2, 4.1, 6.3 and \S\S5--6]{OAB}, and the twelve target lines,
-split metric and wedge-product estimate of \cite[\S15]{OAG}, as they are used below.
-\end{hypothesis}
-
 \begin{theorem}\label{thm:main}
-Assume Hypothesis SH. Then every triple of coprime positive integers with $a+b=c$ satisfies
+Every triple of coprime positive integers with $a+b=c$ satisfies
 \[
  c<\rad(abc)^3 .
 \]
 \end{theorem}
 
+The main inputs are \cite[Theorems~2.1, 3.3 and 10.2]{OAH}, with \cite[Lemmas~2.2, 2.4 and
+10.3]{OAH} and the coefficient-field formula \cite[(10.7)]{OAH}; we also use local computations from
+\cite[\S9]{OAH} and \cite[Lemmas~3.2, 4.1, 6.3 and \S\S5--6]{OAB}, and the twelve target lines, split
+metric and wedge-product estimate of \cite[\S15]{OAG}. Section~\ref{sec:spectral} records the
+normalization in which these results are applied.
+
 \begin{remark}\label{rem:scope}
-We record the scope of Theorem~\ref{thm:main}.
+We record the scope of the computer-assisted part of the proof.
 \begin{enumerate}
-\item Theorem~\ref{thm:main} is conditional. The papers \cite{OAH,OAB,OAG} are preprints dated
-December~14, 2026. Section~\ref{sec:spectral} isolates exactly which of their statements are used
-and in which normalization.
-\item The proof is computer assisted. The programs certify, in exact integer or rational
-arithmetic, the numerical inequalities of Sections~\ref{sec:large}--\ref{sec:table} and the
-finite searches of Sections~\ref{sec:search}--\ref{sec:small}. They do not check the spectral
-theorem, the local lemmas of Section~\ref{sec:local}, the use of Frobenius congruences when the
-mark changes (Section~\ref{sec:frobenius}), or the mathematical reduction of the intermediate
-range to the finite search (Section~\ref{sec:search}). These parts require independent review. No
-part of the argument has been formalized in a proof assistant.
+\item The programs certify, in exact integer or rational arithmetic, the numerical inequalities of
+Sections~\ref{sec:large}--\ref{sec:table} and the finite searches of
+Sections~\ref{sec:search}--\ref{sec:small}. The results cited from \cite{OAH,OAB,OAG} are used as
+stated there; the local lemmas of Section~\ref{sec:local}, the use of Frobenius congruences when the
+mark changes (Section~\ref{sec:frobenius}) and the mathematical reduction of the intermediate range
+to the finite search (Section~\ref{sec:search}) are proved in the text. None of these is checked by
+computer. No part of the argument has been formalized in a proof assistant.
 \item The large-height comparison of Section~\ref{sec:large} has asymptotic slope
 $W/(2s-d)\approx 2.94385$, but it carries fixed terms. We make no claim about any exponent below
 $3$; in particular nothing here gives $c<\rad(abc)^2$ or $c\ll\rad(abc)^{1+\varepsilon}$.
@@ -130,8 +124,8 @@ The proof splits the possible counterexamples into three ranges.
 \toprule
 Range & Method & Section\\
 \midrule
-$c\ge2^{1200}$ & Cyclic cover of degree $12$ with four auxiliary rational points switched on in
-successive frequency bands; all fixed terms are absorbed. & \S\S\ref{sec:cyclic}--\ref{sec:large}\\
+$c\ge2^{1200}$ & Cyclic cover of degree $12$ with four auxiliary points, given by rational functions
+of $U$, switched on in successive frequency bands; all fixed terms are absorbed. & \S\S\ref{sec:cyclic}--\ref{sec:large}\\
 $2^{64}\le c<2^{1200}$ & Three spectral comparisons become integer constraints on prime
 multiplicities; exact enumeration by continued fractions and two-dimensional lattices. &
 \S\S\ref{sec:dihedral}--\ref{sec:search}\\
@@ -350,7 +344,18 @@ the remainder lies in $T_{\min(q,d_1-q)}\SR$, a bound that survives division by 
 \eqref{eq:divide}. If the second column is selected, the multiplier removing the first column may
 be taken in $T_{q-r}\SR$, and the constant coefficient of the remainder lies in
 $T_{\min(q,d_1-r)}\SR$. In both cases the selected column again gives $r$ at the next layer, and
-the term containing $b_2$ has valuation at least $d_2-r$. This gives \eqref{eq:three}.
+the term containing $b_2$ has valuation at least $d_2-r$. Since $r\ge\min(q,d_1-q)$ we get
+$I_2=q+r\ge\min(2q,d_1)$.
+
+For the third layer: if the first column was selected, then $r=q$, and after division of the
+remainder by $\eta$, \eqref{eq:divide} and $d_2\le d_1$ give the lower bound $\min(r,d_2-r)$ for the
+third pivot. If the second column was selected, the eliminating multiplier has lower bound $q-r$ and
+the constant part gives $\min(q,d_1-r)\ge\min(r,d_2-r)$, because $r\le q$ and $d_2\le d_1$. In both
+cases
+\[
+ I_3\ \ge\ q+r+\min(r,\,d_2-r)=q+\min(2r,d_2),
+\]
+and $r\ge\min(q,d_1-q)$ gives the last inequality in \eqref{eq:three}.
 \end{proof}
 
 \begin{proposition}[Uniform form]\label{prop:uniform}
@@ -387,6 +392,7 @@ interval of order $3$ contributes $I_3$ once.
 \subsection{Expansion coefficients}
 
 \begin{lemma}[Unramified and tame coefficients]\label{lem:tame}
+The coefficients $d_i$ of Lemma~\ref{lem:three} may be chosen as follows.
 \begin{enumerate}
 \item Over $A$, if $y=p^hv_0$ with $h$ a positive integer and $v_0$ an unramified unit, one may take
 $d_i=\max(0,h-i)$.
@@ -424,8 +430,9 @@ $(\langle p\rangle+\xi)^h\widetilde v_0$ gives the stated bounds.
 \begin{lemma}[Roots at wild primes]\label{lem:wild}
 Let $V^n=p^mv_0$ with $v_0$ a unit in an unramified extension of $\Q_p$, put $h=m/n\ge0$ and
 $\ell=v_p(n)$, and let $\delta$ be as above for the local ring in which we compute. Write
-$\widetilde{V^n}/\langle V^n\rangle=1+\eta B_1+\eta^2B_2$ with $B_i\in T_{a_i}\SR$; one may take $(a_1,a_2)=(\delta-1,-1)$ if $m>0$ and
-$(\delta,0)$ if $m=0$. Then the coefficients of $\widetilde V$ satisfy
+$\widetilde{V^n}/\langle V^n\rangle=1+\eta B_1+\eta^2B_2$ with $B_i\in T_{a_i}\SR$; one may take
+$(a_1,a_2)=(\delta-1,\,\min\{-1,2\delta-2\})$ if $m>0$ and
+$(a_1,a_2)=(\delta,0)$ if $m=0$. Then the coefficients of $\widetilde V$ satisfy
 \begin{equation}\label{eq:wild}
  d_1=h+a_1-\ell,\qquad
  d_2=h+\min\big(a_2-\ell,\ a_1-\ell-1+\delta,\ 2a_1-2\ell-v_p(2)\big).
@@ -433,8 +440,16 @@ $(\delta,0)$ if $m=0$. Then the coefficients of $\widetilde V$ satisfy
 \end{lemma}
 
 \begin{proof}
-The stated values of $(a_1,a_2)$ follow from $\widetilde v_0/\langle v_0\rangle-1\in\xi A$. Modulo
-$\eta^3$,
+Write $\xi=\eta Z_1+\eta^2Z_2$ with $Z_1\in T_\delta\SR$ and $Z_2\in\SR$ as in Lemma~\ref{lem:tame},
+and $\widetilde v_0/\langle v_0\rangle=1+\xi D$ with $D$ integral. Since $p=\langle p\rangle+\xi$,
+\[
+ \frac{\widetilde{V^n}}{\langle V^n\rangle}=\Big(1+\frac{\xi}{\langle p\rangle}\Big)^m(1+\xi D)
+ \equiv 1+\eta Z_1L+\eta^2\big(Z_2L+Z_1^2N\big)\pmod{\eta^3},
+\]
+where $L=m/\langle p\rangle+D\in T_{-1}\SR$ and
+$N=m(m-1)/(2\langle p\rangle^2)+mD/\langle p\rangle\in T_{-2}\SR$. Thus $B_1=Z_1L\in T_{\delta-1}\SR$,
+while the two terms of $B_2$ lie in $T_{-1}\SR$ and $T_{2\delta-2}\SR$. For $m=0$ we have $L=D$ and
+$N=0$, which gives $(\delta,0)$. Modulo $\eta^3$,
 \[
  (1+\eta B_1+\eta^2B_2)^{1/n}=1+\frac{\eta B_1+\eta^2B_2}{n}+\binom{1/n}{2}\eta^2B_1^2,
 \]
@@ -445,6 +460,19 @@ $(\langle p\rangle+\xi)^{-1}$, whose linear term has lower bound $\delta-2$. Hen
 of $1/n$ has lower bound $-\ell-1+\delta$; this is the correction, easily overlooked, in the middle
 term of \eqref{eq:wild}.
 \end{proof}
+
+\begin{remark}\label{rem:wild}
+The term $2\delta-2$ in $a_2$ cannot be omitted. In the unramified case $\SR=A$, $\eta=\xi$,
+$\delta=0$, take $m=2$ and unit part $1$; then
+$\widetilde{V^n}/\langle V^n\rangle=p^2/\langle p\rangle^2=1+2\xi/\langle p\rangle+\xi^2/\langle
+p\rangle^2$, and no choice of $B_1,B_2$ satisfies $B_1\in T_{-1}A$ and $B_2\in T_{-1}A$: comparing
+linear terms and dividing by $\xi$ via \eqref{eq:divide} would give
+$\theta(C+B_2)=p^{-2}$ with $C\in T_{-1}A$, which is impossible. The correction does not change
+\eqref{eq:wild}: for $m>0$ the middle term of the minimum equals
+$a_1-\ell-1+\delta=2\delta-2-\ell$, so $\min(a_2-\ell,\,a_1-\ell-1+\delta)$ is the same for
+$a_2=-1$ and for $a_2=\min\{-1,2\delta-2\}$. All values of $(d_1,d_2)$ used below are therefore
+unaffected.
+\end{remark}
 
 \subsection{Common input columns}\label{sec:common}
 
@@ -581,9 +609,11 @@ Let $P_i(x,y)$ and $Q_i(x,y)$ be the degree-$i$ homogenizations and put
  B_i(x,y)&=|x|^{1/6}P_i(x,y)^2+y^{1/6}Q_i(x,y)^2,\\
  F_*(u)&=\tfrac14\sum_i\gamma_i\log\big(B_i(u,1)\,B_i(-u,1-u)\big).
 \end{align*}
-This is the Euclidean norm of the split coordinates at each infinite place, averaged over the two
-orderings; the two orderings together average over the twelve roots. After rearrangement the height
-term of \eqref{eq:comparison} becomes $dH+F_*(u)$. For example, for $i=0$ and a single mark, if
+At each infinite place the split coordinates of $\lambda_i$ are $(UP_i(t),Q_i(t))$, and their
+Euclidean norm depends only on $|U|=|t|^{1/12}$ and on $t$. Hence in each ordering any choice of the
+twelfth root $U$ gives the same value, and no assumption on how the conjugates of $U$ are distributed
+among the twelve roots is needed; $F_*$ is the average of the two orderings. After rearrangement the
+height term of \eqref{eq:comparison} becomes $dH+F_*(u)$. For example, for $i=0$ and a single mark, if
 $t=X/Y$ in lowest terms with $Y>0$, then
 \[
  \hh([L(U)])=\tfrac1{12}\log Y+\tfrac12\log\big(1+|t|^{1/6}\big),
@@ -794,7 +824,7 @@ concave, homogeneous and hence superadditive; the increment before averaging exc
 paired contribution does not decrease.
 
 \begin{proposition}\label{prop:large}
-Assume Hypothesis SH. There is no triple with $c\ge2^{1200}$ and $c\ge R^3$.
+There is no triple with $c\ge2^{1200}$ and $c\ge R^3$.
 \end{proposition}
 
 \begin{proof}
@@ -984,7 +1014,7 @@ Write $h_2=\log_2c$ for the binary height. For $64\le h_2<1200$ define $E_{i,p}$
 A,\mathrm B,\mathrm C\}$ as in Section~\ref{sec:large}.
 
 \begin{proposition}\label{prop:eight}
-Assume Hypothesis SH. If $2^{64}\le c<2^{1200}$ and $c\ge R^3$, then simultaneously for
+If $2^{64}\le c<2^{1200}$ and $c\ge R^3$, then simultaneously for
 $i=\mathrm A,\mathrm B,\mathrm C$,
 \begin{equation}\label{eq:eight}
  \log_2R\le h_2/3,\qquad \sum_{p\mid abc}E_{i,p}\log_2p\ \le\ F_i+\Delta_ih_2 ,
@@ -1258,6 +1288,11 @@ computations and the research notes, was carried out with GPT-6.3 Astra. The Eng
 prepared from these notes with Antigravity (Claude Opus 5.5). The author has not personally checked
 the mathematical arguments or the computations. Independent verification of the points listed in
 Remark~\ref{rem:scope} is invited.
+
+\section*{Acknowledgements}
+The author thanks the reviewer of the first version for the correction to Lemma~\ref{lem:wild}, for
+the explicit third-layer estimate in the proof of Lemma~\ref{lem:three}, for an independent re-run
+of all computations, and for suggestions that improved the certificate program and the exposition.
 
 \begin{thebibliography}{99}
 

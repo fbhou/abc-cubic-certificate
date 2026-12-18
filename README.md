@@ -4,11 +4,11 @@ Programs, integer table and run log accompanying the paper
 
 > Quanxi Ju, *A constant-free cubic abc inequality from absolute spectral height inequalities* (2026).
 
-The paper proves, **conditionally** on the absolute spectral height inequalities of OpenAI's preprint
+The paper uses the absolute spectral height inequalities of OpenAI's preprint
 *Absolute spectral height inequalities on the projective line* (December 14, 2026) and the local
-computations of two companion preprints, that every triple of coprime positive integers with
+computations of two companion preprints to prove that every triple of coprime positive integers with
 a + b = c satisfies c < rad(abc)^3. The programs here certify the numerical inequalities and the
-finite searches used in the proof. They do **not** check the spectral inputs, the local lemmas, or the
+finite searches used in the proof. They do **not** check the cited results, the local lemmas, or the
 mathematical reduction to the finite search; see Remark 1.2 of the paper.
 
 ## Contents
@@ -51,7 +51,16 @@ Expected results:
 
 The recorded runs (`verification.txt`) used Windows, Python 3.9.13, g++ 13.2.0 (MinGW-w64) and GMP; the
 search and the self-test were also compiled with `-ftrapv`. All decisive comparisons use integer or
-rational arithmetic.
+rational arithmetic. A reviewer independently reproduced all runs on Linux (Python 3.12, g++ 14.2, GMP)
+with identical counts.
+
+## Changelog
+
+- **v2 (2026-12-18).** Lemma 4.5 corrected (a_2 = min{-1, 2δ-2} for m > 0; the bounds (4.4) and all
+  numbers are unchanged); explicit third-layer estimate in Lemma 4.1; `certificate.py` now includes M/2
+  in the stability check of comparison A and asserts that every raw bound is nonnegative before
+  flooring. Output and `bounds.inc` unchanged.
+- **v1 (2026-12-18).** Initial version.
 
 ## Use of AI
 

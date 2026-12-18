@@ -46,3 +46,7 @@ supports 6615 states 1609600 cf 206249 lattice 0 points 1177501 size_ok 56152 af
 bits [290,1200) cutoff 24
 extra checks 0 resolved 0 prime bound 1000000
 supports 7578 states 6750146 cf 1815489 lattice 0 points 33898429 size_ok 532161 after_budget 0 trial 0 unresolved 0
+
+[5] 2026-12-18 revision | python certificate.py after adding the M/2 term to the stability check of comparison A
+    and asserting nonnegativity of every raw bound before flooring | exit 0
+    Output identical to [1]; bounds.inc unchanged.

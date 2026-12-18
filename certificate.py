@@ -3,7 +3,7 @@ All arithmetic decisions use integers and rational bounds. Python 3.9+.
 """
 from fractions import Fraction as Q
 from itertools import combinations, product
-from math import comb, gcd
+from math import comb, gcd, floor
 from bounds import Profile, line_integral, gamma_bound, high, low, F, check
 from bounds import primes_up_to
 
@@ -243,7 +243,8 @@ def first_bounds():
                         first.s*high(Q(8,7)))
     first_bounds.append(base+first.P*Q(".313")+first.J*Q(".304")+first.s*high(2))
     check(all(a*10**6<b*low(2) for a,b in zip(first_bounds,phase_caps[0])),"first intercept")
-    check((64*(1-1/K)-3)*low(2)/10 > Q(2,5)*(64*high(2)/12+high(2)),"first stability")
+    # Stability of the cyclic part of comparison A: all mark mass M/2 may sit on one line.
+    check((64*(1-1/K)-3)*low(2)/10 > Q(2,5)*(64*high(2)/12+high(2))+first.C.M/2,"first stability")
     check((1-1/K)/10>Q(2,60),"first stability slope")
     for i in [1,2]:
         configure(i)
@@ -273,7 +274,9 @@ def local_rows():
                 a,b=earlier(p,m) if not i else savings(p,m)
                 if not i and p==5 and m==6:
                     b=max(b,first.saving_bc(5,m,["1.2764883",".7101837",".9771308"]))
-                row.extend([int(v*10**6) for v in [a,b]])
+                for v in [a,b]:
+                    check(v>=0,("negative raw bound",i,m,p))
+                row.extend([floor(v*10**6) for v in [a,b]])
             check(min(row)>=0 and (m<=3 or min(x-y for x,y in zip(row,rows[-1]))>=0),
                   ("monotone table",m,i))
             rows.append(row)
