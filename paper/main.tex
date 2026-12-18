@@ -9,7 +9,7 @@
 \usepackage{needspace}
 \usepackage{tikz}
 \usepackage{xurl}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black,pdftitle={A Constant-Free Cubic abc Inequality from Absolute Spectral Height Inequalities},pdfauthor={Quanxi Ju}]{hyperref}
 
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
@@ -42,11 +42,13 @@
 \title[A constant-free cubic \texorpdfstring{$abc$}{abc} inequality]{A constant-free cubic \texorpdfstring{$abc$}{abc} inequality\\ from absolute spectral height inequalities}
 \author{Quanxi Ju}
 \email{kiku.senji.02@gmail.com}
+\thanks{The mathematical development, verification programs, and computations were carried out with AI assistance (GPT-6.3 Astra), and the English manuscript was prepared and edited with Antigravity; the author has not personally checked the proofs or computations. Verification code, integer tables, and run logs are available at \url{https://github.com/fbhou/abc-cubic-certificate}.}
 \date{December 18, 2026}
 \subjclass[2020]{Primary 11D75; Secondary 11J25, 11G50, 11Y50}
 \keywords{$abc$ conjecture, radical, heights, Diophantine approximation, Pad\'e approximation, computer-assisted proof}
 
 \begin{document}
+{\footnotesize\fontencoding{OT1}\selectfont}% Initialize font expansion before math roman use.
 
 \begin{abstract}
 Let $a,b,c$ be coprime positive integers with $a+b=c$. Using the recent absolute spectral height
@@ -1343,17 +1345,24 @@ Section~\ref{sec:search} (Table~\ref{tab:runs}) shows that no triple satisfies t
 $c\ge2^{1200}$, which contradicts Proposition~\ref{prop:large}. Therefore $c<R^3$.
 \end{proof}
 
-\section*{Data availability}
-The certificate program, the integer table, the two enumeration programs, the regression test and the
-complete run log are available at \url{https://github.com/fbhou/abc-cubic-certificate}. The integer table is reproduced
-in Appendix~\ref{app:tables}, and Appendix~\ref{app:repro} lists the commands and the expected output.
+\section*{Code Availability and AI Disclosure}
+All verification programs, the certified integer table, and the complete run log are publicly
+archived at \url{https://github.com/fbhou/abc-cubic-certificate}. Specifically, \prg{bounds.py},
+\prg{comparison\_a.py}, and \prg{certificate.py} certify the rational inequalities of
+Sections~\ref{sec:cost}--\ref{sec:table} (including Lemma~\ref{lem:pade}, Lemma~\ref{lem:stability},
+Proposition~\ref{prop:large}, Corollary~\ref{cor:1064}, and Proposition~\ref{prop:eight}) and verify
+the integer table \prg{bounds.inc} (reproduced in Appendix~\ref{app:tables}); \prg{sieve.cpp}
+executes the intermediate-range search of Section~\ref{sec:search} (Table~\ref{tab:runs});
+\prg{small.cpp} verifies Proposition~\ref{prop:small}; and \prg{selftest.cpp} runs the geometric
+regression test of Section~\ref{sec:proof}. Commands and expected outputs are given in
+Appendix~\ref{app:repro}.
 
-\section*{Use of artificial intelligence}
-The research on which this paper is based, including the arguments, the verification programs, the
-computations and the research notes, was carried out with GPT-6.3 Astra. The English manuscript was
-prepared from these notes with Antigravity (Claude Opus 5.5, with final editing in Gemini 4 Neon).
-The author has not personally checked the mathematical arguments or the computations. Independent
-verification of the points listed in Remark~\ref{rem:scope} is invited.
+The mathematical derivations, verification programs, computations, and research notes underlying this
+paper were carried out with GPT-6.3 Astra. The English manuscript was prepared and edited from those
+notes with Antigravity (Claude Opus 5.5 and Gemini 4 Neon). The author selected the problem,
+coordinated the revisions, and takes responsibility for the submission, but has not personally
+checked the mathematical arguments or computations line by line. Independent review of the analytical
+arguments listed in Remark~\ref{rem:scope} is invited.
 
 \begin{thebibliography}{99}
 
