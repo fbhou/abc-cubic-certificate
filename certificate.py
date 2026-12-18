@@ -5,7 +5,7 @@ from fractions import Fraction as Q
 from itertools import combinations, product
 from math import comb, gcd, floor
 from bounds import Profile, line_integral, gamma_bound, high, low, F, check
-from bounds import primes_up_to
+from bounds import primes_up_to, fmt_down, fmt_up
 
 from pathlib import Path
 import argparse
@@ -19,6 +19,7 @@ ALL_ROWS = [[1], [13,11], [325,1150,253], [2405,19425,17871,1771],
 ALL_FROB = [[],[11,13],[11,13,23,25],[11,13,23,25,37],[11,13,23,25,37,47,49]]
 K = Q(3)
 bits = 1200
+sharp_bits = 1064
 L, La = Q(".00134"),Q(".00177")
 phase_caps = [
     (545000,589000,794000,889000),
@@ -109,7 +110,7 @@ def spectral():
             p={25:5,49:7}.get(q,q)
             check(1+h/6<=q, "weighted overlap")
             bonus+=low(p)*overlap(l,h,Q(1),Q(11),q)/M
-    print(f"phi <= {float(phi):.10f}, Frobenius >= {float(bonus):.10f}")
+    print(f"phi <= {fmt_up(phi,10)}, Frobenius >= {fmt_down(bonus,10)}")
     return phi-bonus
 
 
@@ -174,10 +175,10 @@ def local():
                 margins[i].append((a-target,m))
         for i,v in enumerate(margins):
             margin,m=min(v)
-            print(p,'a' if not i else 'bc',f"{float(margin):.10f} min at {m}")
+            print(p,'a' if not i else 'bc',f">= {fmt_down(margin,10)} min at {m}")
             check(margin>0, ("local",p,i,m))
         check((lim-1)*low(p)>120 and lim>60,"saturation")
-    print("slope slack",float(rise))
+    print("slope slack >=",fmt_down(rise,14))
 
 
 def sixth(t):
@@ -219,12 +220,21 @@ def finish():
     check(((1-1/K)*H-3*high(2))/10>Q(2,5)*(H/12+high(2))+M/2,"stability")
     eps=2*s-cost-W/K
     check(eps>0,"positive slack")
-    print("slope exponent",float(W/(2*s-cost)), "eps",float(eps),"base",float(base))
+    print("slope exponent <=",fmt_up(W/(2*s-cost),10),
+          "eps >=",fmt_down(eps,12),
+          "base <=",fmt_up(base,10))
     small=base+arch(Q(0),Q(1,2**32))
     big=base+max(arch(Q(i,128),Q(i+1,128)) for i in range(64))
     for x,y in [(small,2*120*L+eps*H),(big,2*120*L+100*La+eps*H)]:
-        print("constant",float(x),"limit",float(y))
+        print("constant <=",fmt_up(x,10),"limit >=",fmt_down(y,10))
         check(x<y, "large-height contradiction")
+    # Sharper analytic threshold (Corollary 6.3).
+    Hs=sharp_bits*low(2)
+    check((1-1/K)*Hs-high(2)>120 and (1-1/K)*Hs-32*high(2)>100,"sharp excess")
+    check(((1-1/K)*Hs-3*high(2))/10>Q(2,5)*(Hs/12+high(2))+M/2,"sharp stability")
+    for x,y in [(small,2*120*L+eps*Hs),(big,2*120*L+100*La+eps*Hs)]:
+        print(f"bits={sharp_bits} constant <= {fmt_up(x,10)} limit >= {fmt_down(y,10)}")
+        check(x<y, "sharp large-height contradiction")
 
 
 
@@ -258,7 +268,7 @@ def first_bounds():
         for stop,count in [(Q(1,2**32),1),(Q(1,2**16),1),(Q(1,8),64),(Q(1,2),64)]:
             out.append((base+max(arch(stop*j/count,stop*(j+1)/count)
                                  for j in range(count)))/low(2))
-        print("Profile",i,"intercepts",*[round(float(v),8) for v in out])
+        print("Profile",i,"intercepts <=",*[fmt_up(v,8) for v in out])
         check(all(a*10**6<b for a,b in zip(out,phase_caps[i])),("intercepts",i))
 
 

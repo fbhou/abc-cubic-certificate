@@ -336,22 +336,56 @@ $\min(0,2d_1,d_2)$.
 \end{lemma}
 
 \begin{proof}
-Since $x\le h$, the first pivot is $q=x/2$, and the multiplier $b_0T_{-x}$ removes the constant
-term of the other column. On the kernel, after division by $\eta$, the row becomes
+Start from the working row $\ell_0=(T_q,\,T_{-q}\widetilde y)$, where $q=x/2\le h/2$. Since
+$b_0\in T_h\SR$ and $2q\le h$, the first pivot is $q$ (first column) and
+$c_0=b_0T_{-2q}\in T_{h-2q}\SR\subset\SR$. The kernel of the layer-$0$ evaluation on $\SR^2$ is the
+image of the column operation
 \[
- \big(T_q,\ T_{-q}(b_1+\eta b_2)\big).
+ M_1=\begin{pmatrix}\eta & -c_0\\ 0 & 1\end{pmatrix}.
 \]
-The second pivot is $r=\min(q,v(\theta b_1)-q)\ge\min(q,d_1-q)$, which gives
+Multiplying on the right and dividing by $\eta$ produces the layer-$1$ row
+\[
+ \ell_1=\eta^{-1}\ell_0M_1\equiv\big(T_q,\ T_{-q}(b_1+\eta b_2)\big)\pmod{\eta^2}.
+\]
+The second pivot is $r=\min(q,\,v(\theta b_1)-q)\ge\min(q,d_1-q)$, which gives
 $I_2=q+r\ge\min(2q,d_1)$.
 
-For the third layer, the selected column again contributes $r$, and the term containing $b_2$ has
-valuation at least $d_2-r$. If the first column is selected, then $r=q$; an integral lift removes
-the value of the second column, and the constant coefficient of the remainder lies in
-$T_{\min(q,d_1-q)}\SR$. After division by $\eta$, \eqref{eq:divide} and $d_2\le d_1$ give the lower
-bound $\min(r,d_2-r)$ for the third pivot. If the second column is selected, the multiplier
-removing the first column lies in $T_{q-r}\SR$, so the constant part of the remainder lies in
-$T_{\min(q,d_1-r)}\SR$, which survives division by $\eta$ by \eqref{eq:divide}; since $r\le q$ and
-$d_2\le d_1$, this again gives $\min(q,d_1-r)\ge\min(r,d_2-r)$. In both cases
+For the third layer we distinguish two cases according to which column attains~$r$.
+
+\emph{Case~1: the first column is selected ($r=q\le v(\theta b_1)-q$).} Choose an integral lift
+$\alpha\in\SR$ such that $\theta(T_{-q}b_1-\alpha T_q)=0$. The kernel of layer~$1$ is the image of
+\[
+ M_2=\begin{pmatrix}\eta & -\alpha\\ 0 & 1\end{pmatrix},
+\]
+so the layer-$2$ row is
+\[
+ \ell_2=\eta^{-1}\ell_1M_2\equiv
+ \Big(T_q,\ \frac{T_{-q}b_1-\alpha T_q}{\eta}+T_{-q}b_2\Big)\pmod{\eta}.
+\]
+The first entry evaluates to valuation $q=r$. Since $T_{-q}b_1\in T_{d_1-q}\SR$ and
+$\alpha T_q\in T_q\SR$, we have $T_{-q}b_1-\alpha T_q\in T_{\min(q,d_1-q)}\SR$ with vanishing
+evaluation, so $(T_{-q}b_1-\alpha T_q)/\eta\in T_{\min(q,d_1-q)}\SR$ by \eqref{eq:divide}. Because
+$T_{-q}b_2\in T_{d_2-q}\SR$, $r=q$ and $d_2\le d_1$, the second entry lies in $T_{\min(r,d_2-r)}\SR$,
+and the third pivot is at least $\min(r,d_2-r)$.
+
+\emph{Case~2: the second column is selected ($r=v(\theta b_1)-q<q$).} Then
+$\theta(T_q)/\theta(T_{-q}b_1)$ has valuation $q-r>0$; choose $\beta\in T_{q-r}\SR$ such that
+$\theta(T_q-\beta T_{-q}b_1)=0$. The kernel of layer~$1$ is the image of
+\[
+ M_2=\begin{pmatrix}1 & 0\\ -\beta & \eta\end{pmatrix},
+\]
+so the layer-$2$ row is
+\[
+ \ell_2=\eta^{-1}\ell_1M_2\equiv
+ \Big(\frac{T_q-\beta T_{-q}b_1}{\eta}-\beta T_{-q}b_2,\ T_{-q}b_1\Big)\pmod{\eta}.
+\]
+The second entry evaluates to valuation $v(\theta b_1)-q=r$. In the first entry, $T_q\in T_q\SR$ and
+$\beta T_{-q}b_1\in T_{d_1-r}\SR$, so \eqref{eq:divide} places $(T_q-\beta T_{-q}b_1)/\eta$ in
+$T_{\min(q,d_1-r)}\SR$, while $\beta T_{-q}b_2\in T_{d_2-r}\SR$. Since $r<q$ and $d_2\le d_1$, the
+first entry lies in $T_{\min(q,d_1-r,d_2-r)}\SR\subset T_{\min(r,d_2-r)}\SR$, and the third pivot is
+again at least $\min(r,d_2-r)$.
+
+In both cases
 \[
  I_3\ \ge\ q+r+\min(r,\,d_2-r)=q+\min(2r,d_2),
 \]
@@ -601,13 +635,18 @@ program.
 
 \subsection{Heights}\label{sec:heights}
 Let $\gamma_i=M^{-1}\int_{P=[\lambda_i]}n\dd\mu$, where $i$ is determined by the band and not by
-accidental coincidences of points, and put $d=\sum_i\gamma_id_i/12$. When $v(t)\ge0$ we keep
-$\lambda_i$. When $v(t)<0$ we first divide by $U^{d_i}$, which gives the integral row with $U$
-replaced by $1/U$ and the split coordinates exchanged; the finite places acquire $d_i$ times the
-denominator height from this scaling. If the integral row still has a common factor, its minimal
-valuation is moved from the height side to the pivot side; this is precisely what allows the use of
-these integral rows in the first layer of the auxiliary points. The main point is already
-primitive.
+accidental coincidences of points, and put $d=\sum_i\gamma_id_i/12$. Let $\lambda_i^{\mathrm{int}}$ be the integral row equal to $\lambda_i$ when $v(t)\ge0$, and to
+$U^{-d_i}\lambda_i$ when $v(t)<0$ (which replaces $U$ by $1/U$ and exchanges the split coordinates);
+the finite places acquire $d_i$ times the denominator height from this scaling. If
+$\lambda_i^{\mathrm{int}}$ still has a common factor, its minimal valuation
+$\min_j v(\lambda_{i,j}^{\mathrm{int}})$ is moved from the height side to the pivot side. On each
+auxiliary band ($i\ge1$, where the order is $1$), this replaces the primitive first-layer pivot
+$m_{\mathrm{prim}}$ by the integral-row pivot
+\begin{equation}\label{eq:mint}
+ m_{\mathrm{int}}=m_{\mathrm{prim}}+\min_j v(\lambda_{i,j}^{\mathrm{int}}),
+\end{equation}
+which allows us to compute directly with the integral rows $\lambda_i^{\mathrm{int}}$ on the
+auxiliary bands. The main point ($i=0$) is already primitive.
 
 Let $P_i(x,y)$ and $Q_i(x,y)$ be the degree-$i$ homogenizations and put
 \begin{align*}
@@ -654,7 +693,7 @@ obtained from the local logarithm and then multiplied by twelfth roots of unity.
 first take the square root $t_0\equiv1\pmod4$; the next square root needs only an unramified
 extension, because $(1-\sqrt{t_0})/2$ satisfies an integral quadratic equation that is separable
 modulo $2$. Taking cube roots preserves depth. The remaining low multiplicities use
-Lemma~\ref{lem:wild}. At zero weight each auxiliary row contributes at least $1$, because
+Lemma~\ref{lem:wild}. At zero weight each auxiliary row contributes at least $1$ to $m_{\mathrm{int}}$, because
 $6\mid P_i(1)$ for $i>0$.
 
 \subsection{Local input at the unmeasured terms}\label{sec:unmeasured}
@@ -698,23 +737,30 @@ For non-integral $U$ the same computation is applied to the exchanged representa
 Section~\ref{sec:heights}.
 
 \begin{lemma}\label{lem:frob}
-In the situation above, the first-layer pivot of the auxiliary point at the high frequency exceeds
-its isolated lower bound by at least $1$.
+In the situation above, let
+$m_{\mathrm{int}}=m_{\mathrm{prim}}+\min_j v(\lambda_{i,j}^{\mathrm{int}})$ be the integral-row
+first-layer pivot of the $i$-th auxiliary point at the high frequency, as in \eqref{eq:mint}. Then
+$m_{\mathrm{int}}$ exceeds its isolated lower bound ($\min(zw_v/2,\,e_im-zw_v/2)$ at positive
+weight, and $0$ at zero weight) by at least $1$.
 \end{lemma}
 
 \begin{proof}
 \emph{Zero weight.} The first-layer reading at the low frequency is $0$. For an input column on the
 same component, the high-frequency evaluation modulo $p$ is the $q$-th power of the low-frequency
 evaluation: this follows from the leading term of the Witt expansion, the coefficient component
-returning to itself after this shift. By \eqref{eq:frob}, the high-frequency reading lies in
-$p\OO_{\C_p}$, so the pivot exceeds the zero lower bound by at least $1$.
+returning to itself after this shift. By \eqref{eq:frob}, the high-frequency reading of the integral
+row $\lambda_i^{\mathrm{int}}$ lies in $p\OO_{\C_p}$, so $m_{\mathrm{int}}\ge1$, exceeding its
+isolated lower bound $0$ by at least $1$. (When $\min_j v(\lambda_{i,j}^{\mathrm{int}})>0$ the
+primitive pivot $m_{\mathrm{prim}}$ itself may be strictly less than $1$, but \eqref{eq:mint}
+accounts for the difference.)
 
-\emph{Positive weight.} Then $p\mid X$ and the contact depth is $m$. Since $q>e_i$, \eqref{eq:frob}
-shows that the $e_i$-th Taylor coefficient at $1$ of the integer polynomial in \eqref{eq:pade} is
-also divisible by $p$. Hence the non-flag coordinate of the auxiliary integral row has valuation at
-least $e_im+1$. The low-frequency first kernel forces the de-shifted high-frequency value of the
-other coordinate to have valuation at least $\min(1,qm-zw_v)=1$, because $1+z/6\le q$. Thus both
-terms exceed the isolated estimate by $1$.
+\emph{Positive weight.} Then $p\mid X$ ($p\ge5$) and the contact depth is $m$. Since $q>e_i$,
+\eqref{eq:frob} shows that the $e_i$-th Taylor coefficient at $1$ of the integer polynomial in
+\eqref{eq:pade} is also divisible by $p$. Hence the non-flag coordinate of the integral row
+$\lambda_i^{\mathrm{int}}$ has valuation at least $e_im+1$. The low-frequency first kernel forces
+the de-shifted high-frequency value of the other coordinate to have valuation at least
+$\min(1,qm-zw_v)=1$, because $1+z/6\le q$. Thus both terms of the integral-row reading exceed the
+isolated lower bound by at least $1$, giving the claim for $m_{\mathrm{int}}$.
 \end{proof}
 
 Consequently the cost on the right of \eqref{eq:comparison} may be reduced by
@@ -845,6 +891,18 @@ and $a$ saves a further $0.177$.
 If $u\le2^{-32}$, the left side of \eqref{eq:seven} is at least $(2s-d-W/3)H+S>0.91206$, while the
 certificate program bounds the right side by $0.67972$. If $u\ge2^{-32}$, the left side exceeds
 $1.08906$ while the right side is less than $1.02204$. Both cases are contradictory.
+\end{proof}
+
+\begin{corollary}\label{cor:1064}
+The same argument shows that there is no triple with $c\ge2^{1064}$ and $c\ge R^3$.
+\end{corollary}
+
+\begin{proof}
+For $H\ge1064\log2$ we still have $\frac23H-\log2>490>120$ and $\frac23H-32\log2>469>100$, so the
+same savings $S\ge0.3216$ (and $S\ge0.4986$ when $u\ge2^{-32}$) apply. Using
+$2s-d-W/3>0.00070988$, the left side of \eqref{eq:seven} exceeds $0.84514>0.67972$ when
+$u\le2^{-32}$, and exceeds $1.02214>1.02204$ when $u\ge2^{-32}$. (For the finite search of
+Section~\ref{sec:search} we retain the cutoff $2^{1200}$.)
 \end{proof}
 
 \section{The dihedral cover}\label{sec:dihedral}
@@ -1384,13 +1442,16 @@ g++ -std=c++17 -O3 sieve.cpp -lgmpxx -lgmp -o sieve
 \end{verbatim}
 \begin{itemize}
 \item \prg{certificate.py} recomputes all constants from the rational parameters, compares them
-entry by entry with the integer table, and stops with an error if any bound fails. Its final lines are
+entry by entry with the integer table, and stops with an error if any bound fails. All printed
+bounds use exact rational directed rounding. Its final lines are
 {\footnotesize
 \begin{verbatim}
-phi <= 0.5454839316, Frobenius >= 0.3845576433
-slope exponent 2.9438465146432025 eps 0.0007098839504081312 base 0.46654270420539357
-constant 0.679717821241603 limit 0.9120648705001826
-constant 1.022034671947623 limit 1.0890648705001826
+phi <= 0.5454839317, Frobenius >= 0.3845576432
+slope exponent <= 2.9438465147 eps >= 0.000709883950 base <= 0.4665427043
+constant <= 0.6797178213 limit >= 0.9120648705
+constant <= 1.0220346720 limit >= 1.0890648705
+bits=1064 constant <= 0.6797178213 limit >= 0.8451455185
+bits=1064 constant <= 1.0220346720 limit >= 1.0221455185
 Cubic analytical certificate and finite table passed.
 \end{verbatim}}
 \item \prg{small} reports $9$ hits in the $8$-bit positive control and $0$ hits in the $49$-bit and

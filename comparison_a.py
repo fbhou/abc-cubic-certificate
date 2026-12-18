@@ -1,5 +1,5 @@
 """Comparison A. Pair the quadratic/cubic dihedral cover with a cyclic cover of degree 12."""
-from bounds import Q, low, high, check, Profile, mean_pair
+from bounds import Q, low, high, check, Profile, mean_pair, fmt_down, fmt_up
 
 D = Profile("2.191826", "3.824584", "4.873476")
 C = Profile("3.697622", "3.942861", "7.551045", "7.796284", "10.493906")
@@ -113,7 +113,7 @@ def constants():
     phi_c = local+delta*ratio/4
     ph = P*D.phi()+J*phi_c
     base = ph+P*high(3)/4+B2*high(2)+B3*high(3)
-    print(f"Phi_D={float(D.phi()):.10f} Phi_12={float(phi_c):.10f} base={float(base):.10f}")
+    print(f"Phi_D<={fmt_up(D.phi(),10)} Phi_12<={fmt_up(phi_c,10)} base<={fmt_up(base,10)}")
     return base
 
 
@@ -125,7 +125,7 @@ def certify():
     check(Q("2.44")*i0 < 1 and Q("3.25")*i1 < 1 and Q("5.5")*ic < 1, "overlap tails")
     check(B3+P*(D.zero(-Q(1,2))+corr(D,3,"4.87",Q(1,2)))+
           J*C.zero(-Q(1,2),-1)>0, "3 outside abc")
-    print(f"Comparison A gain slack per two additional orders: {float(delta):.12g}")
+    print(f"Comparison A gain slack per two additional orders >= {fmt_down(delta,14)}")
     # F_D <= log(1.87)/2 via its positive cubic root.
     check(Q(".63")**3 > Q(1,4) and Q("1.87")**3 > 3*Q(".63")*Q("1.87")+3 and
           high(Q("1.87"))/2 < Q(".313"), "D arch")

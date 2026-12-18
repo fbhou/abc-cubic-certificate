@@ -1,7 +1,7 @@
-"""Shared exact arithmetic for the variable-order spectral notes.
+"""Shared exact arithmetic for the variable-order spectral certificate.
 
-Only the printed diagnostics use binary floating point. All logarithms in
-inequalities are bounded by rational intervals. Python 3.9+, standard library.
+All logarithms in inequalities are bounded by rational intervals, and all
+printed bounds use exact rational directed rounding. Python 3.9+, standard library.
 """
 from fractions import Fraction as Q
 from itertools import combinations, product
@@ -20,6 +20,26 @@ def primes_up_to(n):
 def check(condition, label):
     if not condition:
         raise ArithmeticError(label)
+
+
+def fmt_down(x, digits=10):
+    """Format rational x rounded down (toward -infinity) to fixed decimal places."""
+    x = Q(x)
+    scale = 10**digits
+    n = (x.numerator * scale) // x.denominator
+    sign = "-" if n < 0 else ""
+    n = abs(n)
+    return f"{sign}{n // scale}.{n % scale:0{digits}d}"
+
+
+def fmt_up(x, digits=10):
+    """Format rational x rounded up (toward +infinity) to fixed decimal places."""
+    x = Q(x)
+    scale = 10**digits
+    n = -((-x.numerator * scale) // x.denominator)
+    sign = "-" if n < 0 else ""
+    n = abs(n)
+    return f"{sign}{n // scale}.{n % scale:0{digits}d}"
 
 
 def small_log(x):

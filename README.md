@@ -56,6 +56,12 @@ with identical counts.
 
 ## Changelog
 
+- **v4 (2026-12-18).** Explicit column-operation matrices in Lemma 4.1; integral-row pivot
+  $m_{\mathrm{int}} = m_{\mathrm{prim}} + \min_j v(\lambda_{i,j}^{\mathrm{int}})$ introduced in
+  Section 5.4 and used in Lemma 5.3; Corollary 6.3 ($c \ge 2^{1064}$) added and verified in
+  `certificate.py`; all printed bounds in `bounds.py`, `comparison_a.py`, `certificate.py` and
+  Appendix B now use exact rational directed rounding (`Frobenius >= 0.3845576432`, etc.).
+  `bounds.inc` and all C++ search programs are unchanged.
 - **v3 (2026-12-18).** Final editorial polish of the manuscript (introduction wording, removal of
   draft/version language, precision fixes in Sections 4–5, consistent `amsart` table layout). Code and
   `bounds.inc` unchanged.
