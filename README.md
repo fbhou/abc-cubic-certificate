@@ -56,6 +56,9 @@ with identical counts.
 
 ## Changelog
 
+- **v3 (2026-12-18).** Final editorial polish of the manuscript (introduction wording, removal of
+  draft/version language, precision fixes in Sections 4–5, consistent `amsart` table layout). Code and
+  `bounds.inc` unchanged.
 - **v2 (2026-12-18).** Lemma 4.5 corrected (a_2 = min{-1, 2δ-2} for m > 0; the bounds (4.4) and all
   numbers are unchanged); explicit third-layer estimate in Lemma 4.1; `certificate.py` now includes M/2
   in the stability check of comparison A and asserts that every raw bound is nonnegative before
@@ -65,8 +68,9 @@ with identical counts.
 ## Use of AI
 
 The research, programs and computations were carried out with GPT-6.3 Astra; the English paper was
-prepared with Antigravity (Claude Opus 5.5). The author has not personally checked the arguments or the
-computations. Independent review is welcome — please open an issue.
+prepared with Antigravity (Claude Opus 5.5, with final editing in Gemini 4 Neon). The author has not
+personally checked the arguments or the computations. Independent review is welcome — please open an
+issue.
 
 ## License
 

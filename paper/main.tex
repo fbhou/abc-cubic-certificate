@@ -6,6 +6,7 @@
 \usepackage{booktabs,array,tabularx,enumitem}
 \usepackage[a4paper,textwidth=6.3in,textheight=9.0in,centering]{geometry}
 \usepackage{microtype}
+\usepackage{needspace}
 \usepackage{tikz}
 \usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
@@ -52,7 +53,7 @@ Let $a,b,c$ be coprime positive integers with $a+b=c$. Using the recent absolute
 inequalities on the projective line, together with related local computations, we show that
 $c<\rad(abc)^3$, with no multiplicative constant. For $c\ge 2^{1200}$ we apply the spectral
 comparison to a cyclic cover of degree $12$ defined over $\Q(\sqrt3)$. At high frequencies we
-measure four auxiliary points defined by rational functions of $U$, where $U^{12}=a/c$ or $-a/b$,
+measure four auxiliary points defined by rational functions of $U$ (where $U^{12}=a/c$ or $-a/b$)
 built from diagonal Pad\'e approximants to $T^{-1/12}$; they raise the order of contact with the twelve
 target lines to $3,5,7,9$, and Frobenius congruences modulo split and inert primes recover part
 of the spectral cost on shared input columns. A new three-layer local estimate controls the
@@ -70,10 +71,10 @@ finds no counterexample. The computations certify rational inequalities and fini
 For a positive integer $n$ let $\rad(n)=\prod_{p\mid n}p$ denote its radical. The $abc$
 conjecture of Masser and Oesterl\'e \cite{Masser,Oesterle} asserts that for every $\varepsilon>0$
 there is $K_\varepsilon$ such that $c\le K_\varepsilon\rad(abc)^{1+\varepsilon}$ for all coprime
-positive integers with $a+b=c$. Unconditionally, the classical bounds are exponential in a power
-of the radical \cite{StewartTijdeman,StewartYu1,StewartYu2}. A recent preprint \cite{OAabc}
-announces an effective form of the conjecture in which the admissible constant is a tower of
-exponentials. Constant-free power bounds valid for \emph{every} triple are a different matter:
+positive integers with $a+b=c$. Classical estimates \cite{StewartTijdeman,StewartYu1,StewartYu2} give upper bounds for $c$ that
+are exponential in a power of the radical. The recent effective $abc$ theorem of \cite{OAabc}
+gives a power bound with a tower-exponential constant. Constant-free power bounds valid for
+\emph{every} triple are a different matter:
 Baker's explicit form of the conjecture \cite{Baker} would imply $c<\rad(abc)^{7/4}$
 \cite{LaishramShorey}, while the largest known quality $\log c/\log\rad(abc)$ is
 $1.6299\ldots$, attained by $2+3^{10}\cdot109=23^5$ (see \cite{GranvilleTucker}).
@@ -99,6 +100,7 @@ The main inputs are \cite[Theorems~2.1, 3.3 and 10.2]{OAH}, with \cite[Lemmas~2.
 metric and wedge-product estimate of \cite[\S15]{OAG}. Section~\ref{sec:spectral} records the
 normalization in which these results are applied.
 
+\needspace{5\baselineskip}
 \begin{remark}\label{rem:scope}
 We record the scope of the computer-assisted part of the proof.
 \begin{enumerate}
@@ -151,11 +153,12 @@ When $U$ is close to a twelfth root of unity, $Y$ is closer to the same root wit
 $3$; the other three functions raise the order to $5,7,9$. Their heights grow with the degree, and
 both effects are accounted for exactly.
 
-\subsection{Earlier versions}
-An earlier version of this approach, based on the cyclic height inequality of
-\cite[Theorem~2.1]{Hotta}, gave $c<\rad(abc)^6$; frequency splitting with variable numbers of
-layers then lowered the exponent to about $3.988$. These intermediate results are superseded by
-Theorem~\ref{thm:main} and are not used.
+\subsection{Relation to simpler spectral bounds}
+Applying the cyclic height inequality of \cite[Theorem~2.1]{Hotta} directly to the two orderings
+yields $c<\rad(abc)^6$; introducing frequency splitting with variable numbers of layers lowers the
+exponent to below $4$ (approximately $3.988$). Reaching the cubic bound of Theorem~\ref{thm:main}
+requires the degree-$12$ cyclic cover, the three-layer local estimate and the auxiliary points
+introduced below.
 
 \subsection{Organization}
 Section~\ref{sec:spectral} fixes the normalization of the spectral comparison and
@@ -173,8 +176,8 @@ search and Appendix~\ref{app:repro} describes the computations.
 \subsection{Heights and flags}
 We work in a finite Galois extension $E/\Q$, adjoining $i=\sqrt{-1}$ and all roots that are
 needed. At a finite place $v\mid p$ the valuation is normalized by $v(p)=1$ and carries the weight
-$n_v=[E_v:\Q_p]/[E:\Q]$. At each embedding $\tau$ we choose a Hermitian metric of determinant $1$
-compatible with complex conjugation. The height of a nonzero row $x$ is
+$n_v=[E_v:\Q_p]/[E:\Q]$. At each archimedean embedding $\tau\colon E\hookrightarrow\C$ we choose a Hermitian metric of
+determinant $1$ compatible with complex conjugation. The height of a nonzero row $x$ is
 \[
  \hh([x])=\frac1{[E:\Q]}\sum_\tau\log\nrm{\tau x}_\tau
    -\sum_p\sum_{v\mid p}n_v\min_j v(x_j)\log p .
@@ -184,7 +187,7 @@ $w_v\log p$, where $w_v\ge0$ and only finitely many $w_v$ are positive. At a giv
 flag and weight are used on the whole spectrum.
 
 \subsection{Frequencies and marks}
-On the positive half-line choose a compactly supported integer step function
+On $(0,\infty)$ choose a compactly supported integer step function
 $n(z)\in\{0,1,2,3\}$, the \emph{order}, and on each interval where $n\ne0$ a projective point
 $P(z)$, the \emph{mark}, which is tested there. Put $\dd\mu=\dd z/z^2$ and
 $M=\int n\dd\mu>0$. Integrating the pivots at all finite places as in \cite{OAH}, subject to the
@@ -221,7 +224,7 @@ is verified directly in Section~\ref{sec:cyclic-stability}, allowing marks from 
 to coincide.
 
 \subsection{Reading the local quantities}\label{sec:reading}
-Fix $p$ and write each frequency uniquely as $z=p^jt$ with $1\le t<p$. For fixed $t$, the layers
+Fix $p$ and write each frequency uniquely as $z=p^jt$ with $j\in\Z$ and $1\le t<p$. For fixed $t$, the layers
 on one local component read from a common input column. A \emph{pivot} is the smallest nonzero
 output valuation that the current reading attains on the kernel of all previous readings. Inside
 one frequency slot the readings are taken in increasing order; readings from different slots may
@@ -238,7 +241,7 @@ and~\ref{sec:frobenius} retain specific kernel conditions to improve them.
 We write the quadratic forms of \cite[\S2.1 and \S10]{OAH} as finite sums. In the inverse
 frequency $t=1/z$ the measure $\dd\mu$ becomes length. Order the intervals by increasing $t$ and
 write $I=[l,h]$, $J=[x,y]$ with orders $b,d$; $I<J$ means $h\le x$. Put $f(t)=t\log t$, $f(0)=0$,
-and $\Gamma=\gamma+\log(2\pi)$.
+and $\Gamma=\gamma+\log(2\pi)$, where $\gamma$ is Euler's constant.
 
 \subsection{The archimedean part}
 Let $\epsilon_{IJ}=1$ if the two intervals carry the same mark and $\epsilon_{IJ}=-1$ otherwise.
@@ -260,7 +263,7 @@ is
  C_f=\sum_p(\log p)\sum_{j\ge1}\kappa(p,j)\int n(z)\,n(z/p^j)\dd\mu(z).
 \]
 In inverse frequencies the contribution of the ordered pair $(I,J)$ is
-$bd\,[\min(h,y/q)-\max(l,x/q)]_+$. Only prime powers smaller than the ratio of the largest to the
+$bd\,[\min(h,y/q)-\max(l,x/q)]_+$, where $u_+=\max(u,0)$. Only prime powers smaller than the ratio of the largest to the
 smallest frequency contribute.
 
 For rational flags $\kappa=1$. Over $F=\Q(\sqrt3)$ with a single chosen embedding, being on the same
@@ -338,24 +341,21 @@ term of the other column. On the kernel, after division by $\eta$, the row becom
 \[
  \big(T_q,\ T_{-q}(b_1+\eta b_2)\big).
 \]
-The second pivot is $r=\min(q,v(\theta b_1)-q)\ge\min(q,d_1-q)$. If the first column is selected,
-then $r=q$; an integral lift removes the value of the second column, and the constant coefficient of
-the remainder lies in $T_{\min(q,d_1-q)}\SR$, a bound that survives division by $\eta$ by
-\eqref{eq:divide}. If the second column is selected, the multiplier removing the first column may
-be taken in $T_{q-r}\SR$, and the constant coefficient of the remainder lies in
-$T_{\min(q,d_1-r)}\SR$. In both cases the selected column again gives $r$ at the next layer, and
-the term containing $b_2$ has valuation at least $d_2-r$. Since $r\ge\min(q,d_1-q)$ we get
+The second pivot is $r=\min(q,v(\theta b_1)-q)\ge\min(q,d_1-q)$, which gives
 $I_2=q+r\ge\min(2q,d_1)$.
 
-For the third layer: if the first column was selected, then $r=q$, and after division of the
-remainder by $\eta$, \eqref{eq:divide} and $d_2\le d_1$ give the lower bound $\min(r,d_2-r)$ for the
-third pivot. If the second column was selected, the eliminating multiplier has lower bound $q-r$ and
-the constant part gives $\min(q,d_1-r)\ge\min(r,d_2-r)$, because $r\le q$ and $d_2\le d_1$. In both
-cases
+For the third layer, the selected column again contributes $r$, and the term containing $b_2$ has
+valuation at least $d_2-r$. If the first column is selected, then $r=q$; an integral lift removes
+the value of the second column, and the constant coefficient of the remainder lies in
+$T_{\min(q,d_1-q)}\SR$. After division by $\eta$, \eqref{eq:divide} and $d_2\le d_1$ give the lower
+bound $\min(r,d_2-r)$ for the third pivot. If the second column is selected, the multiplier
+removing the first column lies in $T_{q-r}\SR$, so the constant part of the remainder lies in
+$T_{\min(q,d_1-r)}\SR$, which survives division by $\eta$ by \eqref{eq:divide}; since $r\le q$ and
+$d_2\le d_1$, this again gives $\min(q,d_1-r)\ge\min(r,d_2-r)$. In both cases
 \[
  I_3\ \ge\ q+r+\min(r,\,d_2-r)=q+\min(2r,d_2),
 \]
-and $r\ge\min(q,d_1-q)$ gives the last inequality in \eqref{eq:three}.
+and $r\ge\min(q,d_1-q)$ yields the last inequality in \eqref{eq:three}.
 \end{proof}
 
 \begin{proposition}[Uniform form]\label{prop:uniform}
@@ -373,9 +373,10 @@ For $x\le h$ this is Lemma~\ref{lem:three} (with $v(\theta b_1)\ge d_1$). For $x
 columns and divide by $\widetilde y$; the coefficients of the inverse coordinate have lower bounds
 $-h-i\tau$. Applying the previous case with $(x,h)$ replaced by $(-x,-h)$ and adding back $h$ to
 each layer gives \eqref{eq:uniform}. Replacing $h-(k-j)$ by its positive part changes the bound
-only when $k=3$, $h=1$, $j=1$. In that case, for $x\le1$, Lemma~\ref{lem:three} with $d_1=d_2=0$
-gives $I_3\ge x/2+\min(x,-x,0)=-x/2$, which is the modified bound; for $x\ge1$ the term $j=1$ is
-not the minimum, and the two bounds coincide.
+only when $k=3$, $h=1$, $j=1$. In that case, for $0\le x\le1$, Lemma~\ref{lem:three} with $d_1=d_2=0$
+gives $I_3\ge x/2+\min(x,-x,0)=-x/2$, which equals the modified minimum (attained at $j=2$); for
+$x\ge1$ we have $\frac12x-1\ge-\frac12x$, so the term $j=1$ does not affect the minimum and the two
+bounds coincide.
 \end{proof}
 
 \begin{remark}
@@ -430,7 +431,7 @@ $(\langle p\rangle+\xi)^h\widetilde v_0$ gives the stated bounds.
 \begin{lemma}[Roots at wild primes]\label{lem:wild}
 Let $V^n=p^mv_0$ with $v_0$ a unit in an unramified extension of $\Q_p$, put $h=m/n\ge0$ and
 $\ell=v_p(n)$, and let $\delta$ be as above for the local ring in which we compute. Write
-$\widetilde{V^n}/\langle V^n\rangle=1+\eta B_1+\eta^2B_2$ with $B_i\in T_{a_i}\SR$; one may take
+$\widetilde{V^n}/\langle V^n\rangle\equiv1+\eta B_1+\eta^2B_2\pmod{\eta^3}$ with $B_i\in T_{a_i}\SR$; one may take
 $(a_1,a_2)=(\delta-1,\,\min\{-1,2\delta-2\})$ if $m>0$ and
 $(a_1,a_2)=(\delta,0)$ if $m=0$. Then the coefficients of $\widetilde V$ satisfy
 \begin{equation}\label{eq:wild}
@@ -440,8 +441,9 @@ $(a_1,a_2)=(\delta,0)$ if $m=0$. Then the coefficients of $\widetilde V$ satisfy
 \end{lemma}
 
 \begin{proof}
-Write $\xi=\eta Z_1+\eta^2Z_2$ with $Z_1\in T_\delta\SR$ and $Z_2\in\SR$ as in Lemma~\ref{lem:tame},
-and $\widetilde v_0/\langle v_0\rangle=1+\xi D$ with $D$ integral. Since $p=\langle p\rangle+\xi$,
+Write $\xi=\eta Z_1+\eta^2Z_2$ with $Z_1\in T_\delta\SR$ and $Z_2\in\SR$ as in Lemma~\ref{lem:tame}
+(or $Z_1=1$, $Z_2=0$ when $\eta=\xi$), and $\widetilde v_0/\langle v_0\rangle=1+\xi D$ with $D$
+integral. Since $p=\langle p\rangle+\xi$,
 \[
  \frac{\widetilde{V^n}}{\langle V^n\rangle}=\Big(1+\frac{\xi}{\langle p\rangle}\Big)^m(1+\xi D)
  \equiv 1+\eta Z_1L+\eta^2\big(Z_2L+Z_1^2N\big)\pmod{\eta^3},
@@ -462,23 +464,21 @@ term of \eqref{eq:wild}.
 \end{proof}
 
 \begin{remark}\label{rem:wild}
-The term $2\delta-2$ in $a_2$ cannot be omitted. In the unramified case $\SR=A$, $\eta=\xi$,
-$\delta=0$, take $m=2$ and unit part $1$; then
+The entry $2\delta-2$ in $a_2$ cannot be omitted. In the unramified case $\SR=A$, $\eta=\xi$,
+$\delta=0$, taking $m=2$ and unit part $1$ gives
 $\widetilde{V^n}/\langle V^n\rangle=p^2/\langle p\rangle^2=1+2\xi/\langle p\rangle+\xi^2/\langle
-p\rangle^2$, and no choice of $B_1,B_2$ satisfies $B_1\in T_{-1}A$ and $B_2\in T_{-1}A$: comparing
-linear terms and dividing by $\xi$ via \eqref{eq:divide} would give
-$\theta(C+B_2)=p^{-2}$ with $C\in T_{-1}A$, which is impossible. The correction does not change
-\eqref{eq:wild}: for $m>0$ the middle term of the minimum equals
-$a_1-\ell-1+\delta=2\delta-2-\ell$, so $\min(a_2-\ell,\,a_1-\ell-1+\delta)$ is the same for
-$a_2=-1$ and for $a_2=\min\{-1,2\delta-2\}$. All values of $(d_1,d_2)$ used below are therefore
-unaffected.
+p\rangle^2$, and no choice of $B_1,B_2$ satisfies $B_1,B_2\in T_{-1}A$: comparing linear terms and
+dividing by $\xi$ via \eqref{eq:divide} would give $\theta(C+B_2)=p^{-2}$ with $C\in T_{-1}A$,
+which is impossible. Note, however, that when $m>0$ the middle term of the minimum in
+\eqref{eq:wild} is already $a_1-\ell-1+\delta=2\delta-2-\ell$, so the entry $2\delta-2$ in $a_2$
+is absorbed into that term.
 \end{remark}
 
 \subsection{Common input columns}\label{sec:common}
 
 \begin{lemma}[Common-column compensation]\label{lem:common}
 On one component suppose that both a low frequency $z/q$ and a high frequency $z$ are tested, where
-$q=p^j$, and that both have contact at least $h$, with $h\ge zw_v$. Then the first layer at the high
+$q=p^j$ with $j\ge1$, and that both have contact at least $h$, with $h\ge zw_v$. Then the first layer at the high
 frequency gains $\min(1/e,\,h-zw_v)$ over its isolated value, where $e$ is the ramification index
 of the local base field. Each high-frequency first layer receives this compensation at most once.
 \end{lemma}
@@ -516,8 +516,8 @@ In the two orderings $U^{12}-1=-b/c$ and $-c/b$ respectively, so the two orderin
 $b$ and $c$; the other two terms are called \emph{unmeasured}. We have $\det Q=-i$, so $Q$ preserves
 the sup norm at finite places, and $F(i)/F$ is unramified at all finite places because $\zeta$
 satisfies $\zeta^2-\sqrt3\zeta+1=0$, of discriminant $-1$. At the embedding $\tau$ we use the norm
-$\nrm{x(\tau Q)^{-1}}_2$; its Gram matrix is real and depends only on $\tau|_F$. The twelve lines
-$[L(\omega)]$, $\omega^{12}=1$, are permuted by complex conjugation and hence defined over $F$.
+$\nrm{x(\tau Q)^{-1}}_2$; its Gram matrix is real and depends only on $\tau|_F$. Each of the twelve lines $[L(\omega)]$, $\omega^{12}=1$, is fixed by complex conjugation (since
+$\overline{L(\omega)}=\omega^{-1}L(\omega)$) and is therefore defined over $F$.
 Each has height $(\log2)/2$, so the flag cost in \eqref{eq:comparison} is $\log2$.
 
 \subsection{Auxiliary marks}
@@ -531,6 +531,7 @@ only.
 
 \begin{table}[ht]
 \centering
+\caption{The main mark ($i=0$) and the four auxiliary marks.}\label{tab:pade}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{clccc}
 \toprule
@@ -543,7 +544,6 @@ $i$ & coefficients of $P_i$ & band & $d_i$ & $e_i$\\
 4 & $16835,\ 243460,\ 511266,\ 211876,\ 11891$ & $[49,59)$ & 49 & 9\\
 \bottomrule
 \end{tabular}
-\caption{The main mark ($i=0$) and the four auxiliary marks.}\label{tab:pade}
 \end{table}
 
 \begin{lemma}\label{lem:pade}
@@ -554,10 +554,15 @@ For each $i$ the polynomials $P_i$ and $Q_i$ are coprime, and
 in $\Z[Z]$, the order $e_i$ being exact.
 \end{lemma}
 
-The coefficients come from diagonal Pad\'e approximants to $T^{-1/12}$. Substituting $Z=U/\omega$
-in \eqref{eq:pade} gives contact lower bounds valid simultaneously for all twelve targets. The
-certificate program expands the first $e_i+1$ Taylor coefficients at $Z=1$ and checks
-coprimality by the Euclidean algorithm over $\Q$.
+\begin{proof}
+For each $0\le i\le 4$ the rational function $P_i(T)/Q_i(T)$ is a diagonal Pad\'e approximant to
+$T^{-1/12}$ at $T=1$. Coprimality of $P_i$ and $Q_i$ and the exact vanishing order $e_i$ of
+$ZP_i(Z^{12})-Q_i(Z^{12})$ at $Z=1$ are verified in exact rational arithmetic by the certificate
+program (via the Euclidean algorithm over $\Q$ and the first $e_i+1$ Taylor coefficients at $Z=1$).
+\end{proof}
+
+Substituting $Z=U/\omega$ in \eqref{eq:pade} gives contact lower bounds valid simultaneously for
+all twelve targets.
 
 \subsection{Stability}\label{sec:cyclic-stability}
 
@@ -577,7 +582,7 @@ flag gives
 \[
  \sum n_vh_v\log p\ \le\ \hh([L(U)])+(\log2)/2\ \le\ H/12+\log2 ,
 \]
-the sum running over the places assigned to that flag. The determinant is nonzero because $|U|<1$
+the sum running over the places assigned to that flag. The determinant is nonzero because $|U|<1$ (as $a<b<c$ for $c\ge2^{64}$)
 while $|\omega|=1$. At infinity we use the upper bound for the norm of a determinant; at a finite
 place assigned to the flag, after making the row primitive, the determinant acquires the additional
 depth $h_v$. Only the height of the main point is used here; the degrees of the auxiliary points do
@@ -641,13 +646,16 @@ $p=3$, $m\ge2$ & $h=m-1$, $\tau=1/2$\\
 \end{tabular}
 \end{center}
 
-\noindent Raising to the twelfth power on $1+4\Z_2$ and on $1+3\Z_3$ increases the depth by $2$ and
-$1$ respectively. The principal root is obtained from the local logarithm and then multiplied by
-twelfth roots of unity. At $2$ with $m=3$ we first take the square root $t_0\equiv1\bmod4$; the next
-square root needs only an unramified extension, because $(1-\sqrt{t_0})/2$ satisfies an integral
-quadratic equation that is separable modulo $2$. Taking cube roots preserves depth. The remaining low
-multiplicities use Lemma~\ref{lem:wild}. At zero weight each auxiliary row contributes at least $1$,
-because $6\mid P_i(1)$ for $i>0$.
+\smallskip
+\noindent For $p\ge5$, $U$ is an unramified unit and the reductions of the twelfth roots of unity
+are pairwise distinct, so $v(U^{12}-1)=m$ comes from exactly one factor. Raising to the twelfth power
+on $1+4\Z_2$ and on $1+3\Z_3$ increases the depth by $2$ and $1$ respectively. The principal root is
+obtained from the local logarithm and then multiplied by twelfth roots of unity. At $2$ with $m=3$ we
+first take the square root $t_0\equiv1\pmod4$; the next square root needs only an unramified
+extension, because $(1-\sqrt{t_0})/2$ satisfies an integral quadratic equation that is separable
+modulo $2$. Taking cube roots preserves depth. The remaining low multiplicities use
+Lemma~\ref{lem:wild}. At zero weight each auxiliary row contributes at least $1$, because
+$6\mid P_i(1)$ for $i>0$.
 
 \subsection{Local input at the unmeasured terms}\label{sec:unmeasured}
 Let $k\ge1$ be the multiplicity of an unmeasured term and $t_0=k/12$. We use zero weight and compute
@@ -655,9 +663,7 @@ in the coordinate $U$ or $1/U$. For $p\ge5$, $p=2$ and $p=3$, Lemma~\ref{lem:wil
 $(d_1,d_2)=(t_0-1,t_0-2)$, $(t_0-2,t_0-5)$ and $(t_0-3/2,t_0-3)$ respectively. Isolated pivots may
 be computed in an unramified integral basis: for positive weight the change of basis is triangular
 and preserves the flag, and for zero weight it suffices that it be integral and invertible. If
-$p\nmid abc$ we keep only the unit bound $(-1/2,-1)$ at $3$ and take $0$ elsewhere. For the point
-$i=0$ at a measured prime $p\ge5$, $U$ is an unramified unit and the reductions of the twelfth roots
-of unity are pairwise distinct, so $v(U^{12}-1)=m$ comes from exactly one factor.
+$p\nmid abc$ we keep only the unit bound $(-1/2,-1)$ at $3$ and take $0$ elsewhere.
 
 \subsection{Frobenius congruences on shared columns}\label{sec:frobenius}
 Table~\ref{tab:frob} lists the shifts $q=p^j$ that are usable for each auxiliary mark. A shift is
@@ -666,6 +672,7 @@ $25$ and $49$ are two-step shifts at the inert primes $5$ and $7$; all others ar
 
 \begin{table}[ht]
 \centering
+\caption{Frobenius shifts used for the auxiliary marks.}\label{tab:frob}
 \begin{tabular}{cl}
 \toprule
 mark & shifts $q$\\
@@ -676,7 +683,6 @@ mark & shifts $q$\\
 4 & $11,13,23,25,37,47,49$\\
 \bottomrule
 \end{tabular}
-\caption{Frobenius shifts used for the auxiliary marks.}\label{tab:frob}
 \end{table}
 
 Let $\epsilon=\pm1$ according as $q\equiv\pm1\pmod{12}$. Direct comparison of coefficients shows that
@@ -713,8 +719,9 @@ terms exceed the isolated estimate by $1$.
 
 Consequently the cost on the right of \eqref{eq:comparison} may be reduced by
 \begin{equation}\label{eq:calB}
- \mathcal B=\frac1M\sum_{i,q}(\log p)\,\mu\big([12i+1,12i+11)\cap[q,11q)\big).
+ \mathcal B=\frac1M\sum_{i,q}(\log p)\,\mu\big([12i+1,12i+11)\cap[q,11q)\big),
 \end{equation}
+where the sum runs over the pairs $(i,q)$ of Table~\ref{tab:frob} and $p$ is the prime dividing $q$.
 
 \emph{The primes $2$ and $3$.} At a measured prime with positive weight, the first layer of the point
 $i=0$ gains $1/2$ for $p\le z\le 6-3/h$, since then $h-zw_v\ge1/2$ (Lemma~\ref{lem:common}). For an
@@ -742,6 +749,7 @@ Table~\ref{tab:BCD}, and Figure~\ref{fig:D} shows the profile of comparison D.
 
 \begin{table}[ht]
 \centering
+\caption{Parameters of the cyclic comparisons.}\label{tab:BCD}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{clllll}
 \toprule
@@ -752,12 +760,11 @@ C & $4.68,\ 5,\ 7,\ 7.32$ & $0.09478820$ & $0.116814$ & $0.271$ & $0.093$\\
 D & $4.72,\ 5.06,\ 6.94,\ 7.28$ & $0.10067176$ & $0.111647$ & $0.284$ & $0.099$\\
 \bottomrule
 \end{tabular}
-\caption{Parameters of the cyclic comparisons.}\label{tab:BCD}
 \end{table}
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=0.22cm,y=0.42cm,font=\footnotesize]
+\begin{tikzpicture}[x=0.245cm,y=0.44cm,font=\footnotesize]
 \fill[blue!45!black] (1,0) rectangle (4.72,1) (4.72,0) rectangle (5.06,2) (5.06,0) rectangle (6.94,3)
  (6.94,0) rectangle (7.28,2) (7.28,0) rectangle (11,1);
 \foreach \x/\y/\n in {13/23/1,25/35/2,37/47/3,49/59/4}{
@@ -773,7 +780,7 @@ D & $4.72,\ 5.06,\ 6.94,\ 7.28$ & $0.10067176$ & $0.111647$ & $0.284$ & $0.099$\
 \end{figure}
 
 In comparison B two refinements are made at $p=2$. If the measured multiplicity is $2$, then $U^6$ is
-an unramified unit, because its square is $\equiv1\bmod4$; Lemma~\ref{lem:wild} with $n=6$, $\ell=1$,
+an unramified unit, because its square is $\equiv1\pmod4$; Lemma~\ref{lem:wild} with $n=6$, $\ell=1$,
 $\delta=1$ gives $(d_1,d_2)=(0,-1)$. If the measured multiplicity is $3$, the element $t_0$ of
 Section~\ref{sec:measured} differs from $1$ at depth $2$, and the next square root differs from a sign
 at depth $1$; we may then use $h=1$, $\tau=1/2$ and a nonzero weight.
@@ -843,7 +850,7 @@ $1.08906$ while the right side is less than $1.02204$. Both cases are contradict
 \section{The dihedral cover}\label{sec:dihedral}
 
 For the intermediate range a second cover is needed. Let $\zeta_3$ be a primitive cube root of unity
-and $\rho=\zeta_3-\zeta_3^2$. In the two orderings take $r^2=b/c$ and $r^2=c/b$, and put
+and $\rho=\zeta_3-\zeta_3^2$. In the two orderings take $r>0$ with $r^2=b/c$ and $r^2=c/b$, and put
 \[
  U^3=\frac{1+r}{1-r},\qquad L_D(U)=\big(1-U,\ \zeta_3-\zeta_3^2U\big).
 \]
@@ -888,7 +895,7 @@ $(-1)^jU-1$ by $\rho$; the resulting integral cubic equation has residual deriva
 If $p=3$ and $m\in\{1,2\}$, put $y=\zeta_3^2+\rho/(1-U)$. Expanding the cube gives
 $v(U-(-1)^j)=m/6$ and $v(\partial U)\ge m/2-2$, where $\partial$ is the first-order coefficient of
 \cite[Lemma~4.1]{OAB}. The denominator has valuation $t=m/6$ for $j=0$ and $t=0$ for $j=1$. Since
-$v(\partial\rho),v(\partial\zeta_3^2)\ge-1/2$, the additive law for $1-U$ followed by the logarithmic
+$v(\partial\rho),v(\partial\zeta_3^2)\ge-1/2$, the additive law for $1-U$ and the logarithmic
 product rule for $\rho/(1-U)$ give
 \[
  v(\partial y)\ \ge\ \min\big(-1/2-t,\ 1/2+m/2-2-2t\big),
@@ -913,7 +920,7 @@ For $k=0$, $U_0^3$ is an unramified unit. These use the quotient-rule estimates 
 At $2$ there are three cases. If $k=1$, then $v(1\pm r)=1/2$ and $v(\partial r)\ge-1$; the difference of
 the first-order logarithmic coefficients of the two factors equals $2\partial r/(1-r^2)$ plus an error
 of valuation at least $-1/2$, so $v(\partial\log U)\ge-1$. If $k=2$, then $(1-r)/2$ satisfies an
-integral quadratic equation that is separable modulo $2$. If $k\ge3$, then $r^2\equiv1\bmod8$, so
+integral quadratic equation that is separable modulo $2$. If $k\ge3$, then $r^2\equiv1\pmod8$, so
 $r\in\Q_2$; the two valuations are $1$ and $k-1$, and the cube root is at most a tamely ramified cubic
 extension.
 
@@ -932,6 +939,7 @@ orderings.
 
 \begin{table}[ht]
 \centering
+\caption{Common-column compensations in comparison A.}\label{tab:compA}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{llcc}
 \toprule
@@ -947,7 +955,6 @@ cyclic, measured & $3\mid bc$, $3\le m<12$ & $[3,4.6]$ & $1/2$\\
 cyclic, measured & $3\mid bc$, $m\ge12$ & $[3,5.5]$ & $1/2$\\
 \bottomrule
 \end{tabular}
-\caption{Common-column compensations in comparison A.}\label{tab:compA}
 \end{table}
 
 For the unmeasured dihedral direction: if $3\nmid bc$ we add $1/2$ on $[3,4.87]$ using $y-1$. If
@@ -981,6 +988,7 @@ program.
 
 \begin{table}[ht]
 \centering\small
+\caption{Weights of comparison A at primes dividing $bc$.}\label{tab:weights}
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{ccrrr}
 \toprule
@@ -1006,7 +1014,6 @@ $3$ & $12$ & $1.755171364$ & $1.446727881$ & $1.908770300$\\
 $3$ & $29$ & $4.945725648$ & $4.048669933$ & $4.870074629$\\
 \bottomrule
 \end{tabular}
-\caption{Weights of comparison A at primes dividing $bc$.}\label{tab:weights}
 \end{table}
 
 \subsection{Three necessary conditions}
@@ -1025,6 +1032,7 @@ ranges of $u$.
 
 \begin{table}[ht]
 \centering
+\caption{Constants of the necessary conditions \eqref{eq:eight}.}\label{tab:F}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{crrrrr}
 \toprule
@@ -1037,7 +1045,6 @@ B & $0.967$ & $1.057$ & $1.346$ & $1.457$ & $0.001066$\\
 C & $0.935$ & $1.024$ & $1.308$ & $1.416$ & $0$\\
 \bottomrule
 \end{tabular}
-\caption{Constants of the necessary conditions \eqref{eq:eight}.}\label{tab:F}
 \end{table}
 
 \begin{proof}
@@ -1083,11 +1090,11 @@ a closed interval $[l_p,u_p]$, initially from $g$ to $\lfloor h_{2,\max}/\log_2p
 endpoints rounded outward. All other primes have multiplicity at most $r=g-1$.
 
 \subsection{The unlisted part}
-Let $L$ be a lower bound for $\log_2$ of the radical of the listed primes and $S_i$ a lower bound for
-their contribution to the left side of \eqref{eq:eight}, read from the tables at $l_p$. Let
-$\beta_i(r)$ be the rounded-down minimum, over $2\le m\le r$ and all columns of the $i$-th table, of
-$E_{i,p}/(m-1)$. The radical of the unlisted primes has $\log_2$ at most $h_2/3-L$. Hence the total
-$\log_2$ of the unlisted prime powers, $T$, satisfies
+Let $L$ be a lower bound for the binary logarithm of the radical of the listed primes and $S_i$ a
+lower bound for their contribution to the left side of \eqref{eq:eight}, read from the tables at
+$l_p$. Let $\beta_i(r)$ be the rounded-down minimum, over $2\le m\le r$ and all columns of the $i$-th
+table, of $E_{i,p}/(m-1)$. The radical of the unlisted primes has binary logarithm at most
+$h_2/3-L$. Hence the total binary logarithm $T$ of the unlisted prime powers satisfies
 \begin{equation}\label{eq:nine}
  T\le r\big(h_2/3-L\big),\qquad
  T\le h_2/3-L+\frac{F_i+\Delta_ih_2-S_i}{\beta_i(r)} .
@@ -1096,9 +1103,9 @@ Indeed, the first bound holds because all unlisted multiplicities are at most $r
 because the unlisted primes contribute at least $\beta_i(r)\big(T-(h_2/3-L)\big)$ to the left side of
 \eqref{eq:eight}.
 
-$T$ can also be bounded below using any subset of the terms. If each term in the subset has $\log_2$ at
-least $h_2-b_j$ and its listed prime powers have $\log_2$ at most $z_j$, then
-$\sum_j(h_2-b_j-z_j)\le T$. For $b$ and $c$ we have $b_j=1$ and $0$. For $a$ we use $b_j=32,16,3$ in the
+One can also bound $T$ from below using any subset of the terms. If each term in the subset has
+binary logarithm at least $h_2-b_j$ and its listed prime powers have binary logarithm at most $z_j$,
+then $\sum_j(h_2-b_j-z_j)\le T$. For $b$ and $c$ we have $b_j=1$ and $0$. For $a$ we use $b_j=32,16,3$ in the
 last three ranges of $u$ and no bound in the first. For a given subset size it suffices to check the
 terms with the smallest $b_j+z_j$.
 
@@ -1218,7 +1225,7 @@ integers.
 There is no triple with $c<2^{64}$ and $c\ge R^3$.
 \end{proposition}
 
-\begin{proof}[Method]
+\begin{proof}
 A counterexample with $c<2^{64}$ has $R\le2642245$, because $2642245^3<2^{64}<2642246^3$. Order the
 three terms by their radicals as $x,y,z$ with radicals $r\le t\le v$. Pairwise coprimality gives
 $rt^2\le rtv=R$. We enumerate coprime squarefree $r,t$ and, raising their prime factors to all
@@ -1240,6 +1247,7 @@ distinct triples.
 
 \begin{table}[ht]
 \centering
+\caption{Runs of the intermediate search.}\label{tab:runs}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lcrrrc}
 \toprule
@@ -1252,7 +1260,6 @@ $[200,290)$ & 19 & 206{,}249 & 0 & 1{,}177{,}501 & 0\\
 $[290,1200)$ & 24 & 1{,}815{,}489 & 0 & 33{,}898{,}429 & 0\\
 \bottomrule
 \end{tabular}
-\caption{Runs of the intermediate search.}\label{tab:runs}
 \end{table}
 
 As a regression test, an independent program lists the primitive sums and admissible divisor choices
@@ -1262,13 +1269,7 @@ fractions and $155{,}009$ by the lattice step, of which $13{,}479$ needed the fa
 c/2$ in Section~\ref{sec:lattice}. This test is not part of the proof, whose completeness is argued in
 Section~\ref{sec:search}.
 
-\subsection{Conclusion}
-Suppose $c\ge R^3$. By Proposition~\ref{prop:small}, $c\ge2^{64}$. By Proposition~\ref{prop:eight} the
-three conditions \eqref{eq:eight} hold if $c<2^{1200}$, and the exhaustive search of
-Section~\ref{sec:search} (Table~\ref{tab:runs}) shows that no triple satisfies them. Hence
-$c\ge2^{1200}$, which contradicts Proposition~\ref{prop:large}. Therefore $c<R^3$. \qed
-
-\subsection{Other sources of numerical error}
+\subsection{Numerical enclosures in the certificate}
 In \eqref{eq:Phi} the lower bound for $\Gamma$ uses
 $\gamma>\sum_{j=1}^{100}1/j-\log100-1/200$, which follows from the trapezoidal estimate for $1/x$, and
 $\pi>3.14159$, verified with the alternating series of Machin's formula. For the larger values of $u$,
@@ -1276,6 +1277,13 @@ the right side of \eqref{eq:seven} is bounded using $64$ closed intervals coveri
 positive or negative monomial is evaluated at the appropriate endpoint, a negative base having its
 parity sign extracted first. All sixth roots are enclosed from above to within $10^{-9}$, and interval
 logarithms are rounded outward to $10^{-18}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $c\ge R^3$. By Proposition~\ref{prop:small}, $c\ge2^{64}$. By Proposition~\ref{prop:eight} the
+three conditions \eqref{eq:eight} hold if $c<2^{1200}$, and the exhaustive search of
+Section~\ref{sec:search} (Table~\ref{tab:runs}) shows that no triple satisfies them. Hence
+$c\ge2^{1200}$, which contradicts Proposition~\ref{prop:large}. Therefore $c<R^3$.
+\end{proof}
 
 \section*{Data availability}
 The certificate program, the integer table, the two enumeration programs, the regression test and the
@@ -1285,14 +1293,9 @@ in Appendix~\ref{app:tables}, and Appendix~\ref{app:repro} lists the commands an
 \section*{Use of artificial intelligence}
 The research on which this paper is based, including the arguments, the verification programs, the
 computations and the research notes, was carried out with GPT-6.3 Astra. The English manuscript was
-prepared from these notes with Antigravity (Claude Opus 5.5). The author has not personally checked
-the mathematical arguments or the computations. Independent verification of the points listed in
-Remark~\ref{rem:scope} is invited.
-
-\section*{Acknowledgements}
-The author thanks the reviewer of the first version for the correction to Lemma~\ref{lem:wild}, for
-the explicit third-layer estimate in the proof of Lemma~\ref{lem:three}, for an independent re-run
-of all computations, and for suggestions that improved the certificate program and the exposition.
+prepared from these notes with Antigravity (Claude Opus 5.5, with final editing in Gemini 4 Neon).
+The author has not personally checked the mathematical arguments or the computations. Independent
+verification of the points listed in Remark~\ref{rem:scope} is invited.
 
 \begin{thebibliography}{99}
 
@@ -1382,13 +1385,14 @@ g++ -std=c++17 -O3 sieve.cpp -lgmpxx -lgmp -o sieve
 \begin{itemize}
 \item \prg{certificate.py} recomputes all constants from the rational parameters, compares them
 entry by entry with the integer table, and stops with an error if any bound fails. Its final lines are
+{\footnotesize
 \begin{verbatim}
 phi <= 0.5454839316, Frobenius >= 0.3845576433
-slope exponent 2.9438465146432025 eps 0.0007098839504081312
+slope exponent 2.9438465146432025 eps 0.0007098839504081312 base 0.46654270420539357
 constant 0.679717821241603 limit 0.9120648705001826
 constant 1.022034671947623 limit 1.0890648705001826
 Cubic analytical certificate and finite table passed.
-\end{verbatim}
+\end{verbatim}}
 \item \prg{small} reports $9$ hits in the $8$-bit positive control and $0$ hits in the $49$-bit and
 $64$-bit searches.
 \item \prg{selftest} reports $156{,}000$ cases with zero misses.
