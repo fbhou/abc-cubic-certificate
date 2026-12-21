@@ -51,32 +51,13 @@ Expected results:
 
 The recorded runs (`verification.txt`) used Windows, Python 3.9.13, g++ 13.2.0 (MinGW-w64) and GMP; the
 search and the self-test were also compiled with `-ftrapv`. All decisive comparisons use integer or
-rational arithmetic. A reviewer independently reproduced all runs on Linux (Python 3.12, g++ 14.2, GMP)
-with identical counts.
-
-## Changelog
-
-- **v4 (2026-12-18).** Explicit column-operation matrices in Lemma 4.1; integral-row pivot
-  $m_{\mathrm{int}} = m_{\mathrm{prim}} + \min_j v(\lambda_{i,j}^{\mathrm{int}})$ introduced in
-  Section 5.4 and used in Lemma 5.3; Corollary 6.3 ($c \ge 2^{1064}$) added and verified in
-  `certificate.py`; all printed bounds in `bounds.py`, `comparison_a.py`, `certificate.py` and
-  Appendix B now use exact rational directed rounding (`Frobenius >= 0.3845576432`, etc.).
-  `bounds.inc` and all C++ search programs are unchanged.
-- **v3 (2026-12-18).** Final editorial polish of the manuscript (introduction wording, removal of
-  draft/version language, precision fixes in Sections 4–5, consistent `amsart` table layout). Code and
-  `bounds.inc` unchanged.
-- **v2 (2026-12-18).** Lemma 4.5 corrected (a_2 = min{-1, 2δ-2} for m > 0; the bounds (4.4) and all
-  numbers are unchanged); explicit third-layer estimate in Lemma 4.1; `certificate.py` now includes M/2
-  in the stability check of comparison A and asserts that every raw bound is nonnegative before
-  flooring. Output and `bounds.inc` unchanged.
-- **v1 (2026-12-18).** Initial version.
+rational arithmetic.
 
 ## Use of AI
 
 The research, programs and computations were carried out with GPT-6.3 Astra; the English paper was
-prepared with Antigravity (Claude Opus 5.5, with final editing in Gemini 4 Neon). The author has not
-personally checked the arguments or the computations. Independent review is welcome — please open an
-issue.
+prepared with Antigravity (Claude Opus 5.5 and Gemini 4 Neon). The author has not personally checked
+the arguments or the computations. Independent review is welcome — please open an issue.
 
 ## License
 
