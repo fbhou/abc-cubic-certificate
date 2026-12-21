@@ -1,63 +1,58 @@
-# Certificate for the cubic abc inequality
+# Formalization and Certificates for the Cubic abc Inequality
 
-Programs, integer table and run log accompanying the paper
+Lean 4 formalization, manuscript, and verification archives accompanying
 
-> Quanxi Ju, *The Inequality c < rad(abc)^3 for All abc-Triples* (2026).
+> Quanxi Ju, *The Inequality $c < \operatorname{rad}(abc)^3$ for All $abc$-Triples* (Hexagon preprint `hexagon:2612.03879`, 2026).
 
-The paper uses the absolute spectral height inequalities of OpenAI's preprint
-*Absolute spectral height inequalities on the projective line* (December 14, 2026) and the local
-computations of two companion preprints to prove that every triple of coprime positive integers with
-a + b = c satisfies c < rad(abc)^3. The programs here certify the numerical inequalities and the
-finite searches used in the proof. They do **not** check the cited results, the local lemmas, or the
-mathematical reduction to the finite search; see Remark 1.2 of the paper.
+Using the degree-two independent-orders specialization of OpenAI's preprint
+*Absolute spectral height inequalities on the projective line* (December 14, 2026), we prove that
+every triple of coprime positive integers with $a + b = c$ satisfies $c < \operatorname{rad}(abc)^3$,
+with no multiplicative constant.
 
-## Contents
+## Lean 4 Formalization (`v2`, in `lean/`)
 
-| File | Role | Paper |
-|---|---|---|
-| `bounds.py` | Exact rational helpers: spectral cost, local bounds, interval logarithms | §§3–5 |
-| `comparison_a.py` | Comparison A (dihedral cover + cyclic cover of degree 12) | §§7–8 |
-| `certificate.py` | Checks comparisons B, C, D, the large-height contradiction, and regenerates/compares `bounds.inc` | §§5–8 |
-| `bounds.inc` | Integer lower bounds for E_{i,p} (unit 10^-6), also printed in Appendix A | §9, App. A |
-| `sieve.cpp` | Exhaustive search for 2^64 ≤ c < 2^1200 (continued fractions, 2-D lattices, trial division) | §9 |
-| `small.cpp` | Independent enumeration for c < 2^64 | §10 |
-| `selftest.cpp` | Regression test of the geometric recovery against brute force | §11.1 |
-| `verification.txt` | Output of the recorded runs | §11, App. B |
-| `paper/` | LaTeX source and PDF of the paper | |
+The streamlined v2 proof (`c < 2^36`, `2^36 <= c < 2^215`, `c >= 2^215`) is formally verified in
+Lean 4.36.0 and Mathlib 4.36.0 under [`lean/`](lean/):
 
-## Reproducing
+- **Main theorem**: [`ABC3.abc_cubic`](lean/ABC3/Cubic.lean) (and real-power version `ABC3.abc_cubic_real`).
+- **External spectral interface**: [`ABC3.Twelve.H.SpectralInequality`](lean/ABC3/TwelveH.lean) — documented line by line in [`lean/SPECTRAL.md`](lean/SPECTRAL.md).
+- **Proof & module index**: [`lean/PROOF.md`](lean/PROOF.md) and [`lean/README.md`](lean/README.md).
+- **Archived verification logs**: [`lean/Build.log`](lean/Build.log) and [`lean/Audit.log`](lean/Audit.log).
+- **Manuscript (`v2`)**: [`paper/main.tex`](paper/main.tex) and [`paper/main.pdf`](paper/main.pdf).
 
-Python 3.9+ (standard library only), a C++17 compiler with 128-bit integers and GCC-compatible bit
-operations, and GMP with its C++ interface.
+Quick reproduction from `lean/` (see [`lean/README.md`](lean/README.md) for full instructions):
 
 ```sh
-python certificate.py
-g++ -std=c++17 -O3 small.cpp -o small
-g++ -std=c++17 -O3 selftest.cpp -lgmpxx -lgmp -o selftest
-g++ -std=c++17 -O3 sieve.cpp -lgmpxx -lgmp -o sieve
-./small
-./selftest
-./sieve        # or ./sieve 1 ... ./sieve 5 for a single height range
+cd lean
+lake exe cache get
+lake build
+python3 -B verify.py --packages .lake/packages --out .lake/build/lib/lean --audit-only
 ```
 
-Expected results:
+An optional C++17/GMP helper (`python3 -B tools/rebuild_middle.py`) independently regenerates the 27
+middle-range Lean certificate files and compares them verbatim against the archived sources.
 
-- `certificate.py` ends with `Cubic analytical certificate and finite table passed.` and exits with code 0.
-  Use `python certificate.py --generate` only to rewrite `bounds.inc`.
-- `small` reports 9 hits in the 8-bit positive control and 0 hits in the 49-bit and 64-bit searches.
-- `selftest` reports 156,000 cases with zero misses.
-- `sieve` prints one line per height range; every line must end with `unresolved 0`, and the exit code must be 0.
-  The counts are branch steps, not numbers of distinct triples.
+## Archived `v1` Certificate Programs (Repository Root & Tag `v1`)
 
-The recorded runs (`verification.txt`) used Windows, Python 3.9.13, g++ 13.2.0 (MinGW-w64) and GMP; the
-search and the self-test were also compiled with `-ftrapv`. All decisive comparisons use integer or
-rational arithmetic.
+To preserve backward compatibility with `hexagon:2612.03879v1` (whose exact manuscript and programs
+are also archived under git tag `v1`), the earlier Python/C++ verification suite remains at the
+repository root:
+
+| File | Role (`v1`) |
+|---|---|
+| `bounds.py`, `comparison_a.py`, `certificate.py` | Exact rational spectral checks and `bounds.inc` generator/verifier |
+| `bounds.inc` | Certified integer table for $E_{i,p}$ (unit $10^{-6}$) |
+| `sieve.cpp`, `small.cpp`, `selftest.cpp` | Exhaustive searches for $c < 2^{64}$ and $2^{64} \le c < 2^{1200}$, plus geometry regression test |
+| `verification.txt` | Recorded `v1` run logs |
 
 ## Use of AI
 
-The research, programs and computations were carried out with GPT-6.3 Astra; the English paper was
-prepared with Antigravity (Claude Opus 5.5 and Gemini 4 Neon). The author has not personally checked
-the arguments or the computations. Independent review is welcome — please open an issue.
+The mathematical derivations and Lean 4 formalization (as well as the earlier `v1` verification
+programs) were carried out with GPT-6.3 Astra; the English manuscripts, independent verification
+runs, and repository organization were prepared with Antigravity (Claude Opus 5.5 and Gemini 4 Neon).
+The author has not personally checked the mathematical arguments or formalization line by line.
+Independent review of the external spectral interface (`lean/ABC3/TwelveH.lean` and
+`lean/SPECTRAL.md`) is welcome — please open an issue.
 
 ## License
 
